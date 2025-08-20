@@ -1,0 +1,371 @@
+/* Ultra Luxury Old Money Work Page Styles */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap');
+
+:root {
+  --heritage-cream: #F5F5DC;
+  --antique-gold: #B8860B;
+  --deep-burgundy: #722F37;
+  --forest-green: #1B4332;
+  --charcoal: #2C2C2C;
+  --warm-white: #FEFCF8;
+  --soft-gold: #D4AF37;
+  --linen: #FAF0E6;
+}
+
+.work-container {
+  min-height: 100vh;
+  background: var(--warm-white);
+  font-family: 'Inter', sans-serif;
+}
+
+/* Hero Section */
+.work-hero {
+  position: relative;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--heritage-cream) 0%, var(--linen) 100%);
+  overflow: hidden;
+}
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.linen-weave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(184, 134, 11, 0.03) 10px,
+      rgba(184, 134, 11, 0.03) 20px
+    );
+}
+
+.floating-gold-elements {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.floating-gold {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--antique-gold);
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.6; }
+  50% { transform: translateY(-15px) rotate(180deg); opacity: 0.3; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 800px;
+  padding: 0 2rem;
+}
+
+.luxury-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  margin-bottom: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.luxury-subheading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  color: var(--deep-burgundy);
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.section-divider {
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--antique-gold), var(--soft-gold));
+  margin: 2rem auto;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Featured Work Section */
+.featured-work {
+  padding: 5rem 0;
+  background: var(--warm-white);
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  color: var(--charcoal);
+  text-align: center;
+  margin-bottom: 3rem;
+  font-weight: 500;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+.project-card {
+  background: var(--heritage-cream);
+  border: 1px solid rgba(184, 134, 11, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(184, 134, 11, 0.15);
+  border-color: var(--antique-gold);
+}
+
+.project-card.featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.project-image {
+  position: relative;
+  height: 250px;
+  background: linear-gradient(135deg, var(--antique-gold), var(--soft-gold));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-placeholder {
+  text-align: center;
+  color: var(--warm-white);
+}
+
+.image-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.project-overlay {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.project-category,
+.project-year {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  color: var(--charcoal);
+  font-weight: 500;
+}
+
+.project-content {
+  padding: 2rem;
+}
+
+.project-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--charcoal);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.project-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--deep-burgundy);
+  margin-bottom: 1rem;
+  font-weight: 400;
+}
+
+.project-description {
+  color: var(--charcoal);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tech-tag {
+  background: rgba(184, 134, 11, 0.1);
+  color: var(--antique-gold);
+  padding: 0.25rem 0.75rem;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.project-impact h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--forest-green);
+  margin-bottom: 0.5rem;
+}
+
+.project-impact p {
+  color: var(--charcoal);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* Technical Expertise Section */
+.technical-expertise {
+  padding: 5rem 0;
+  background: var(--linen);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.skill-item {
+  background: var(--warm-white);
+  padding: 2rem;
+  border-radius: 8px;
+  border: 1px solid rgba(184, 134, 11, 0.1);
+}
+
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.skill-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  color: var(--charcoal);
+}
+
+.skill-level {
+  color: var(--antique-gold);
+  font-weight: 500;
+}
+
+.skill-bar-enhanced {
+  position: relative;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+.skill-bar-enhanced .bar {
+  height: 6px;
+  background: rgba(184, 134, 11, 0.2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.skill-bar-enhanced .fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--antique-gold), var(--soft-gold));
+  border-radius: 3px;
+  width: 0;
+  transition: width 1.5s ease;
+}
+
+.skill-bar-enhanced.animate .fill {
+  width: var(--skill-level);
+}
+
+/* Heritage Note */
+.heritage-note {
+  padding: 5rem 0;
+  background: var(--heritage-cream);
+}
+
+.note-content {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 3rem;
+  border: 1px solid rgba(184, 134, 11, 0.3);
+  border-radius: 12px;
+  background: var(--warm-white);
+}
+
+.note-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--charcoal);
+  margin-bottom: 1.5rem;
+}
+
+.note-content p {
+  color: var(--charcoal);
+  line-height: 1.8;
+  font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .luxury-heading {
+    font-size: 2.5rem;
+  }
+  
+  .luxury-subheading {
+    font-size: 1.2rem;
+  }
+  
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .project-card.featured {
+    grid-template-columns: 1fr;
+  }
+  
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .container {
+    padding: 0 1rem;
+  }
+}
+}

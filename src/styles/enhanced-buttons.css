@@ -1,0 +1,302 @@
+/* Enhanced Luxury Buttons for Download Resume and View Work */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&display=swap');
+
+:root {
+  /* Theme colors from existing design */
+  --linen-primary: #FAF0E6;
+  --deep-green: #1B4332;
+  --antique-gold: #C5A572;
+  --gold-light: #D4AF37;
+  --charcoal: #2C2C2C;
+  --cream: #F5F5DC;
+  --soft-gold: rgba(197, 165, 114, 0.3);
+}
+
+/* Enhanced Button Container */
+.enhanced-cta-container {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 2rem 0;
+}
+
+/* Primary Download Button - Resume */
+.btn-download-resume {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, var(--deep-green), #0f2f1f);
+  color: var(--linen-primary);
+  border: none;
+  border-radius: 50px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(27, 67, 50, 0.3);
+}
+
+.btn-download-resume::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(197, 165, 114, 0.4), transparent);
+  transition: left 0.6s ease;
+}
+
+.btn-download-resume:hover::before {
+  left: 100%;
+}
+
+.btn-download-resume:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(27, 67, 50, 0.4);
+  background: linear-gradient(135deg, var(--antique-gold), var(--gold-light));
+  color: var(--deep-green);
+}
+
+.btn-download-resume:active {
+  transform: translateY(-1px);
+}
+
+.btn-download-resume .icon {
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.btn-download-resume:hover .icon {
+  transform: translateY(-2px);
+}
+
+/* Secondary View Work Button */
+.btn-view-work {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  background: transparent;
+  color: var(--antique-gold);
+  border: 2px solid var(--antique-gold);
+  border-radius: 50px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow: hidden;
+}
+
+.btn-view-work::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--antique-gold);
+  transition: left 0.6s ease;
+  z-index: -1;
+}
+
+.btn-view-work:hover::before {
+  left: 0;
+}
+
+.btn-view-work:hover {
+  color: var(--linen-primary);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(197, 165, 114, 0.4);
+  border-color: var(--gold-light);
+}
+
+.btn-view-work:active {
+  transform: translateY(-1px);
+}
+
+.btn-view-work .icon {
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.btn-view-work:hover .icon {
+  transform: rotate(15deg);
+}
+
+/* Ripple Effect */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-ripple:active::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* Pulse Animation for Download */
+.btn-download-resume::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border: 2px solid var(--antique-gold);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse 2s infinite;
+  opacity: 0;
+}
+
+@keyframes pulse {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+  }
+  100% {
+    width: 100px;
+    height: 100px;
+    opacity: 0;
+  }
+}
+
+/* Glow Effect */
+.btn-glow {
+  position: relative;
+}
+
+.btn-glow::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle, rgba(197, 165, 114, 0.3) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: inherit;
+}
+
+.btn-glow:hover::after {
+  opacity: 1;
+}
+
+/* Icon Animations */
+.btn-icon-animate {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.btn-download-resume:hover .btn-icon-animate {
+  animation: bounce 0.6s ease;
+}
+
+.btn-view-work:hover .btn-icon-animate {
+  animation: spin 0.6s ease;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-5px);
+  }
+  60% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .enhanced-cta-container {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .btn-download-resume,
+  .btn-view-work {
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn-download-resume,
+  .btn-view-work {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+/* Loading State */
+.btn-loading {
+  position: relative;
+  pointer-events: none;
+}
+
+.btn-loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: spin 1s linear infinite;
+}
+
+/* Success State */
+.btn-success {
+  background: var(--gold-accent) !important;
+  color: var(--deep-green) !important;
+}
+
+/* Disabled State */
+.btn-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
